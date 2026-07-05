@@ -3,8 +3,9 @@
 > A sample produced with the **system-design skill** in *design mode*, following the 9-section
 > design-doc template. Every diagram is [Eraser](https://eraser.io) diagram-as-code — paste any
 > block into [app.eraser.io](https://app.eraser.io) to render it, or let the connected Eraser MCP
-> render it for you. Live rendered architecture diagram for this doc:
-> **https://app.eraser.io/workspace/nULO2t4rMXFXx27mxN71?diagram=eJjJ1qn-rVJen7HAVd3a**
+> render it for you.
+
+![URL shortener architecture — rendered with Eraser](images/url-shortener-architecture.png)
 
 ## 1. Requirements
 

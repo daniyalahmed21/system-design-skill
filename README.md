@@ -24,7 +24,9 @@ The core discipline is the **right-sizing rule**: for every component added, nam
 
 Designs come out **visual**: the skill expresses the architecture, data model, and hard flows as [Eraser](https://eraser.io) diagram-as-code (cloud-architecture, ERD, and sequence diagrams) and renders them through the connected Eraser MCP so every design ships with real diagrams.
 
-> **See it in action:** [`examples/url-shortener.md`](examples/url-shortener.md) — a full sample design produced by the skill, with a live rendered [architecture diagram](https://app.eraser.io/workspace/nULO2t4rMXFXx27mxN71?diagram=eJjJ1qn-rVJen7HAVd3a).
+> **See it in action:** [`examples/url-shortener.md`](examples/url-shortener.md) — a full sample design produced by the skill. Its architecture diagram, rendered with Eraser:
+
+![URL shortener architecture — rendered with Eraser](examples/images/url-shortener-architecture.png)
 
 ## What's inside
 
