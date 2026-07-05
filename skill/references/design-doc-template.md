@@ -31,15 +31,18 @@ two screens and answers the hard questions beats ten pages of boilerplate.
 
 ## 4. Data model & storage
 <entities, relationships, key access patterns → chosen store(s) and WHY (from access patterns).
- Note per-dataset choices if mixed (e.g. SQL for metadata, KV for the big data).>
+ Note per-dataset choices if mixed (e.g. SQL for metadata, KV for the big data).
+ Include an Eraser ERD (```eraser code block) — see references/diagramming-eraser.md.>
 
 ## 5. High-level design
-<box diagram: clients → LB → stateless services → data tier, plus async/queue paths and CDN.
- One paragraph walking a request through it.>
+<Eraser cloud-architecture diagram (```eraser code block): clients → LB → stateless services →
+ data tier, plus async/queue paths and CDN. One paragraph walking a request through it.
+ See references/diagramming-eraser.md.>
 
 ## 6. Deep dive: <the 1–3 hard parts>
 <detailed design of the components that carry the real difficulty — the fanout, the trie, the
- quorum, the transcoding DAG. This is where most of the doc's length goes.>
+ quorum, the transcoding DAG. This is where most of the doc's length goes. Add an Eraser sequence
+ diagram for any flow whose ordering is the hard part.>
 
 ## 7. Scale & bottlenecks
 <walk the tiers: SPOFs, hot keys, the tier that can't scale horizontally, and the specific
@@ -61,7 +64,9 @@ two screens and answers the hard questions beats ten pages of boilerplate.
 ## Review Findings template
 
 Use when auditing an existing architecture. Ground every finding in the user's actual system
-(cite the component, file, or diagram element). Triage by severity.
+(cite the component, file, or diagram element). Triage by severity. When the current architecture
+isn't already drawn, an Eraser "as-is" diagram (references/diagramming-eraser.md) makes the findings
+easier to locate — mark the problem edges/nodes (e.g. `[color: red]`).
 
 ```markdown
 # <System> — Architecture Review

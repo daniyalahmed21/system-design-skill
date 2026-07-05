@@ -52,13 +52,16 @@ is how people end up sharding a database that fits on one laptop.
 3. **API / interface.** Define the handful of operations (endpoints, message types, or method
    signatures) at the system boundary. This forces agreement on what the system actually promises.
 4. **Data model & storage choice.** Entities, relationships, access patterns → then pick the store
-   (SQL vs the four NoSQL families) *from the access patterns, not from fashion*. See
-   `references/data-and-consistency.md`.
+   (SQL vs the four NoSQL families) *from the access patterns, not from fashion*. Capture the model
+   as an **Eraser ERD** (`references/diagramming-eraser.md`). See `references/data-and-consistency.md`.
 5. **High-level design.** Draw the boxes: clients → LB → stateless service tier → data tier, plus
-   the async paths. Keep it the simplest thing that satisfies steps 1–4.
+   the async paths. Render this as an **Eraser cloud-architecture diagram** — see
+   `references/diagramming-eraser.md`. Keep both the picture and the system the simplest thing that
+   satisfies steps 1–4.
 6. **Deep-dive the hard parts.** Every system has 1–3 components that carry the real difficulty
    (the fanout for a feed, the transcoding DAG for video, the trie for autocomplete, the quorum for
-   a KV store). Design those in detail; the rest is plumbing.
+   a KV store). Design those in detail; the rest is plumbing. For a tricky ordering (fanout, quorum
+   write, auth handshake), add an **Eraser sequence diagram** of the flow.
 7. **Identify bottlenecks & scale.** Walk the scaling playbook (`references/scaling-playbook.md`):
    where is the single point of failure, the hot key, the tier that can't scale horizontally? Add
    caching, replication, sharding, queues, CDN — *only where a bottleneck actually exists.*
@@ -121,6 +124,9 @@ in the linked reference file — read it before designing or recommending that p
   distributed KV store. Use these as pattern templates, not answers to copy.
 - `references/right-sizing.md` — the anti-over/under-engineering framework: the scale ladder, "boring
   tech wins" defaults, and the checklist for deciding whether a technique is justified *yet*.
+- `references/diagramming-eraser.md` — express the design visually as Eraser diagram-as-code:
+  cloud-architecture (step 5), ERD (step 4), and sequence (step 6) syntax, plus when to use each and
+  how to render/share. **Read it before drawing any diagram.**
 - `references/design-doc-template.md` — the output format for a design, and the findings format for a
   review.
 

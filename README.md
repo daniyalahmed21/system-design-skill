@@ -22,6 +22,8 @@ It runs in one of **two modes**:
 
 The core discipline is the **right-sizing rule**: for every component added, name the bottleneck it removes, its cost, and the simpler thing that still meets the requirement at this scale.
 
+Designs come out **visual**: the skill expresses the architecture, data model, and hard flows as [Eraser](https://eraser.io) diagram-as-code (cloud-architecture, ERD, and sequence diagrams) — portable text you can paste into [app.eraser.io](https://app.eraser.io) or render directly if the Eraser integration is connected.
+
 ## What's inside
 
 ```
@@ -34,6 +36,7 @@ skill/
     ├── data-and-consistency.md       # SQL vs NoSQL, replication, sharding, CAP, quorum, storage engines
     ├── case-studies.md               # classic designs distilled to insight → technique → gotchas
     ├── right-sizing.md               # the anti-over/under-engineering framework + scale ladder
+    ├── diagramming-eraser.md         # Eraser diagram-as-code: architecture, ERD & sequence syntax
     └── design-doc-template.md        # output format for designs and for reviews
 ```
 
