@@ -22,7 +22,9 @@ It runs in one of **two modes**:
 
 The core discipline is the **right-sizing rule**: for every component added, name the bottleneck it removes, its cost, and the simpler thing that still meets the requirement at this scale.
 
-Designs come out **visual**: the skill expresses the architecture, data model, and hard flows as [Eraser](https://eraser.io) diagram-as-code (cloud-architecture, ERD, and sequence diagrams) — portable text you can paste into [app.eraser.io](https://app.eraser.io) or render directly if the Eraser integration is connected.
+Designs come out **visual**: the skill expresses the architecture, data model, and hard flows as [Eraser](https://eraser.io) diagram-as-code (cloud-architecture, ERD, and sequence diagrams) and renders them through the connected Eraser MCP so every design ships with real diagrams.
+
+> **See it in action:** [`examples/url-shortener.md`](examples/url-shortener.md) — a full sample design produced by the skill, with a live rendered [architecture diagram](https://app.eraser.io/workspace/nULO2t4rMXFXx27mxN71?diagram=eJjJ1qn-rVJen7HAVd3a).
 
 ## What's inside
 
@@ -38,7 +40,37 @@ skill/
     ├── right-sizing.md               # the anti-over/under-engineering framework + scale ladder
     ├── diagramming-eraser.md         # Eraser diagram-as-code: architecture, ERD & sequence syntax
     └── design-doc-template.md        # output format for designs and for reviews
+
+examples/
+└── url-shortener.md                 # a full sample design produced by the skill
 ```
+
+## Requirements
+
+- **[Claude Code](https://claude.com/claude-code)** — the skill runs here.
+- **An [Eraser](https://eraser.io) account** (free tier works) — **required**. The skill renders its
+  architecture, ERD, and sequence diagrams through the Eraser MCP, so a connected Eraser account is
+  part of the setup, not an optional extra.
+
+### Connect the Eraser MCP to Claude Code
+
+Recommended — remote server with OAuth (opens a browser to authorize your Eraser account):
+
+```bash
+claude mcp add --transport http --scope user eraser https://app.eraser.io/api/mcp
+```
+
+Then run `/mcp` inside Claude Code and choose **eraser → Authenticate** to complete the OAuth flow.
+`--scope user` makes it available in every project; drop it to scope the server to the current repo.
+
+Alternative — local server with an API key (get the key from Eraser → account settings):
+
+```bash
+claude mcp add eraser -- npx -y @eraserlabs/eraser-mcp
+# set ERASER_API_KEY in the environment
+```
+
+Verify with `claude mcp list` — `eraser` should report **✔ Connected**.
 
 ## Installation
 
@@ -62,7 +94,7 @@ Copy-Item -Recurse skill\* "$HOME\.claude\skills\system-design\"
 
 Place it under a repo's `.claude/skills/system-design/` to share it with everyone working in that project.
 
-Once installed, Claude picks it up automatically — no configuration needed.
+Once the skill files are in place **and the Eraser MCP is connected** (see [Requirements](#requirements)), Claude picks the skill up automatically — no further configuration needed.
 
 ## License
 

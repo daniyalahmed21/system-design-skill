@@ -159,10 +159,16 @@ deactivate FanoutWorker
 
 ## Rendering & sharing
 
-- **Portable by default.** The fenced `eraser` code blocks above are the deliverable. Anyone can
-  paste them into [app.eraser.io](https://app.eraser.io) to get a rendered, editable diagram.
-- **Direct rendering (optional).** If an Eraser integration/MCP is connected in the session
-  (tools named like `*Eraser*create_diagram` / `create_document`), you may call it to generate the
-  diagram and return a shareable link or image alongside the code. Pass the same diagram-as-code.
-- **Always include the code** in the design doc even when you also render it — the text is the
-  source of truth and keeps the design reviewable in a PR.
+The Eraser MCP is part of this skill's setup — **render, don't just emit text.**
+
+- **Render every diagram through the Eraser MCP.** When Eraser tools are connected (names like
+  `*Eraser*create_diagram` / `manually_create_diagram`), call them so the design ships with a real,
+  shareable diagram link — not only code. Use `create_diagram` for a natural-language prompt;
+  use `manually_create_diagram` (diagramType + the DSL as `code`) when you already have the
+  diagram-as-code from this file, which also avoids spending AI-generation credits.
+- **Always include the diagram-as-code too.** Keep the fenced `eraser` block in the design doc
+  even after rendering — the text is the source of truth, diffs in a PR, and lets anyone re-render
+  or edit at [app.eraser.io](https://app.eraser.io).
+- **If the MCP isn't connected**, emit the code and point the reader at
+  [app.eraser.io](https://app.eraser.io) to render it — but connecting the MCP is the intended
+  workflow (see the repo README's setup steps).
