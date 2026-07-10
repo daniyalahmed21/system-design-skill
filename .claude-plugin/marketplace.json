@@ -17,6 +17,11 @@
       "name": "adversarial-review",
       "source": "./adversarial-review",
       "description": "Gate a staged diff through two independent adversarial reviewers before applying fixes. Bundles the adversarial-reviewer and fixer subagents."
+    },
+    {
+      "name": "wiki-sync",
+      "source": "./wiki-sync",
+      "description": "Generate and maintain a docs wiki for a repository, using git history to update only what changed since the last run."
     }
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "name": "wiki-sync",
+  "description": "Generate and maintain a docs wiki for a repository, using git history to update only what changed since the last run.",
+  "version": "1.0.0",
+  "author": { "name": "Daniyal Ahmed" }
+}
