@@ -1,103 +1,49 @@
-# System Design Skill
+# skillforge
 
-A [Claude Code](https://claude.com/claude-code) skill for designing and reviewing backend / distributed systems **end-to-end, at a staff/principal level** — right-sized for their actual scale, neither over-engineered nor fragile.
+Daniyal's collection of [Claude Code](https://claude.com/claude-code) skills and agents, packaged as a plugin marketplace.
 
-> Good design is not about knowing the fanciest technique — it's about choosing the **minimum set of moving parts** that meets the requirements at the expected scale, with a clear upgrade path when scale changes. Sharding a table with 10k rows is a bug. A single box holding the only copy of the data is also a bug. This skill produces the design in between.
+> Formerly the standalone **system-design-skill** repo. It's now a marketplace hosting several skills — system-design is still here, as one of the plugins below.
 
-## What it does
+## Install
 
-When Claude has this skill installed, it triggers automatically whenever you're doing system-design work — even if you never say "system design." For example:
-
-- "Design a URL shortener / chat / news feed / notification system"
-- "How should I architect this service?"
-- "Will this scale?" / "Why is this slow?"
-- "Should this be a queue or a cron?"
-- "Estimate the capacity for X users"
-- "Review this architecture for scalability and cost"
-
-It runs in one of **two modes**:
-
-- **Design mode** — greenfield. Walks a disciplined method top-to-bottom (scope → back-of-envelope estimation → API → data model → high-level design → deep-dive the hard parts → bottlenecks → trade-offs) and produces a design doc.
-- **Review mode** — audits an existing architecture, maps it onto the building blocks, and returns a prioritized findings list grounded in your actual system.
-
-The core discipline is the **right-sizing rule**: for every component added, name the bottleneck it removes, its cost, and the simpler thing that still meets the requirement at this scale.
-
-Designs come out **visual**: the skill expresses the architecture, data model, and hard flows as [Eraser](https://eraser.io) diagram-as-code (cloud-architecture, ERD, and sequence diagrams) and renders them through the connected Eraser MCP so every design ships with real diagrams.
-
-> **See it in action:** [`examples/url-shortener.md`](examples/url-shortener.md) — a full sample design produced by the skill. Its architecture diagram, rendered with Eraser:
-
-![URL shortener architecture — rendered with Eraser](examples/images/url-shortener-architecture.png)
-
-## What's inside
+Add the marketplace once:
 
 ```
-skill/
-├── SKILL.md                          # entry point: the method, right-sizing rule, problem→technique table
-└── references/
-    ├── design-method.md              # estimation cheat-sheet + worked back-of-envelope examples
-    ├── scaling-playbook.md           # zero → millions: the exact evolution of an architecture
-    ├── building-blocks.md            # LB, caching, CDN, queues, rate limiting, consistent hashing, IDs
-    ├── data-and-consistency.md       # SQL vs NoSQL, replication, sharding, CAP, quorum, storage engines
-    ├── case-studies.md               # classic designs distilled to insight → technique → gotchas
-    ├── right-sizing.md               # the anti-over/under-engineering framework + scale ladder
-    ├── diagramming-eraser.md         # Eraser diagram-as-code: architecture, ERD & sequence syntax
-    └── design-doc-template.md        # output format for designs and for reviews
-
-examples/
-└── url-shortener.md                 # a full sample design produced by the skill
+/plugin marketplace add daniyalahmed21/skillforge
 ```
 
-## Requirements
+Then install any plugin from it:
 
-- **[Claude Code](https://claude.com/claude-code)** — the skill runs here.
-- **An [Eraser](https://eraser.io) account** (free tier works) — **required**. The skill renders its
-  architecture, ERD, and sequence diagrams through the Eraser MCP, so a connected Eraser account is
-  part of the setup, not an optional extra.
-
-### Connect the Eraser MCP to Claude Code
-
-Recommended — remote server with OAuth (opens a browser to authorize your Eraser account):
-
-```bash
-claude mcp add --transport http --scope user eraser https://app.eraser.io/api/mcp
+```
+/plugin install system-design@skillforge
+/plugin install adversarial-review@skillforge
 ```
 
-Then run `/mcp` inside Claude Code and choose **eraser → Authenticate** to complete the OAuth flow.
-`--scope user` makes it available in every project; drop it to scope the server to the current repo.
+## Plugins
 
-Alternative — local server with an API key (get the key from Eraser → account settings):
+| Plugin | What it does |
+|--------|--------------|
+| **system-design** | Design or review backend/distributed systems end-to-end at a staff level, right-sized for actual scale. Ships designs as [Eraser](https://eraser.io) diagrams. See [`system-design/examples/url-shortener.md`](system-design/examples/url-shortener.md). |
+| **adversarial-review** | Gate a staged diff through two independent adversarial reviewers before applying fixes. Bundles the `adversarial-reviewer` and `fixer` subagents. |
 
-```bash
-claude mcp add eraser -- npx -y @eraserlabs/eraser-mcp
-# set ERASER_API_KEY in the environment
+## Layout
+
+```
+skillforge/
+├── .claude-plugin/
+│   └── marketplace.json          # lists every plugin below
+├── system-design/
+│   ├── .claude-plugin/plugin.json
+│   ├── skills/system-design/     # SKILL.md + references/
+│   └── examples/                 # sample design + rendered diagram
+└── adversarial-review/
+    ├── .claude-plugin/plugin.json
+    ├── skills/adversarial-review/
+    └── agents/                   # adversarial-reviewer.md, fixer.md
 ```
 
-Verify with `claude mcp list` — `eraser` should report **✔ Connected**.
+## Adding a new skill
 
-## Installation
-
-### Claude Code (personal skill)
-
-Copy the `skill/` contents into a `system-design` folder under your Claude skills directory:
-
-```bash
-# macOS / Linux
-mkdir -p ~/.claude/skills/system-design
-cp -r skill/* ~/.claude/skills/system-design/
-```
-
-```powershell
-# Windows (PowerShell)
-New-Item -ItemType Directory -Force "$HOME\.claude\skills\system-design"
-Copy-Item -Recurse skill\* "$HOME\.claude\skills\system-design\"
-```
-
-### Project skill
-
-Place it under a repo's `.claude/skills/system-design/` to share it with everyone working in that project.
-
-Once the skill files are in place **and the Eraser MCP is connected** (see [Requirements](#requirements)), Claude picks the skill up automatically — no further configuration needed.
-
-## License
-
-[MIT](LICENSE) — use it, fork it, adapt it. Attribution appreciated.
+1. Create a new top-level folder `<name>/` with `.claude-plugin/plugin.json`.
+2. Put the skill under `<name>/skills/<name>/SKILL.md` (and any agents under `<name>/agents/`).
+3. Add an entry to `.claude-plugin/marketplace.json`.

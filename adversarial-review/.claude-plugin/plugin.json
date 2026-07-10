@@ -1,0 +1,6 @@
+{
+  "name": "adversarial-review",
+  "description": "Gate a staged diff through two independent adversarial reviewers before applying fixes. Bundles the adversarial-reviewer and fixer subagents.",
+  "version": "1.0.0",
+  "author": { "name": "Daniyal Ahmed" }
+}

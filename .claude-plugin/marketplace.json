@@ -1,0 +1,22 @@
+{
+  "name": "skillforge",
+  "owner": {
+    "name": "Daniyal Ahmed",
+    "email": "daniyalahmedd25@gmail.com"
+  },
+  "metadata": {
+    "description": "Daniyal's collection of Claude Code skills and agents, packaged as a plugin marketplace."
+  },
+  "plugins": [
+    {
+      "name": "system-design",
+      "source": "./system-design",
+      "description": "Design or review backend/distributed systems end-to-end at a staff level, right-sized for actual scale. Ships designs as Eraser diagrams."
+    },
+    {
+      "name": "adversarial-review",
+      "source": "./adversarial-review",
+      "description": "Gate a staged diff through two independent adversarial reviewers before applying fixes. Bundles the adversarial-reviewer and fixer subagents."
+    }
+  ]
+}

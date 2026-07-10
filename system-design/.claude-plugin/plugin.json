@@ -1,0 +1,6 @@
+{
+  "name": "system-design",
+  "description": "Design or review backend/distributed systems end-to-end at a staff level, right-sized for actual scale. Ships designs as Eraser diagrams.",
+  "version": "1.0.0",
+  "author": { "name": "Daniyal Ahmed" }
+}
